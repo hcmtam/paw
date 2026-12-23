@@ -8,6 +8,15 @@
 
 <p align="center">Move through the years and watch the ice, the seals and the bears.</p>
 
+<p align="center">
+  <a href="https://hcmtam.github.io/paw/"><b>Open the live site</b></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/hcmtam/paw/actions/workflows/ci.yml"><img src="https://github.com/hcmtam/paw/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/hcmtam/paw/actions/workflows/pages.yml"><img src="https://github.com/hcmtam/paw/actions/workflows/pages.yml/badge.svg" alt="Deploy"></a>
+</p>
+
 <br>
 
 <p align="center">
@@ -183,7 +192,8 @@ bun run e2e
 ```
 
 `bun run e2e` uses the Chrome on your computer.
-[CI](.github/workflows/ci.yml) is set up to run both on every push and pull request, and [another workflow](.github/workflows/pages.yml) to publish the site to GitHub Pages.
+[CI](.github/workflows/ci.yml) runs both on every push and pull request.
+[Another workflow](.github/workflows/pages.yml) publishes the site to GitHub Pages on every push to `main`.
 
 ## Licence
 
