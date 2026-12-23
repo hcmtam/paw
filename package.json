@@ -1,0 +1,45 @@
+{
+  "name": "paw",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack -p 3200",
+    "build": "next build --turbopack",
+    "data": "bun scripts/animals.ts && bun scripts/ice.ts && bun scripts/basemap.ts",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit -p .",
+    "format": "prettier --write app components e2e lib scripts \"*.{ts,mjs}\"",
+    "check": "prettier --check app components e2e lib scripts \"*.{ts,mjs}\" && bun run lint && bun run typecheck",
+    "test": "vitest run",
+    "e2e": "next build --turbopack && playwright test",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "dependencies": {
+    "gsap": "3.12.5",
+    "next": "15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/eslintrc": "^3",
+    "@next/eslint-plugin-next": "15.5.29",
+    "@playwright/test": "^1.65.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "26",
+    "prettier": "3",
+    "serve": "^14.2.8",
+    "typescript": "^5",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}

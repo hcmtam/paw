@@ -1,0 +1,7 @@
+.next/
+out/
+node_modules/
+public/
+bun.lock
+*.json
+README.md
