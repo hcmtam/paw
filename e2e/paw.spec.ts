@@ -181,7 +181,7 @@ test.describe('species', () => {
     const next = story(page).getByRole('button', { name: 'Next story' })
     await next.click()
     await expect(story(page)).toContainText('69% of bears')
-    await expect(story(page).getByRole('link')).toHaveAttribute('href', /cbc\.ca/)
+    await expect(story(page).getByRole('link', { name: /^Read the source/ })).toHaveAttribute('href', /cbc\.ca/)
     await story(page).getByRole('button', { name: 'Previous story' }).click()
     await story(page).getByRole('button', { name: 'Previous story' }).click()
     await expect(story(page)).toContainText('5 of 5')

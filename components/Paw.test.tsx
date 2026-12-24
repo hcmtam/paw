@@ -54,6 +54,13 @@ describe('Paw', () => {
     fireEvent.click(species(/Pusa/))
     expect(story().getByText(/I need to swim/)).toBeInTheDocument()
   })
+  it('links to the story of the animal on the card', async () => {
+    await open()
+    const link = () => screen.getByRole('link', { name: 'Read the stories' }).getAttribute('href')
+    expect(link()).toMatch(/^\/polar-bear\/?$/)
+    fireEvent.click(story().getByRole('button', { name: 'Erignathus barbatus' }))
+    expect(link()).toMatch(/^\/bearded-seal\/?$/)
+  })
   it('keeps the last animal and says why', async () => {
     await open()
     fireEvent.click(species(/Pusa/))

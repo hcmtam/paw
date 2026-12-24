@@ -5,6 +5,7 @@ import { MapRenderer, type LoadState, type Spot } from '@/lib/mapRenderer'
 import type { PlaceId } from '@/lib/places'
 import type { Shown } from '@/lib/species'
 import type { Timeline } from '@/lib/timeline'
+import { Loading } from './Loading'
 
 type Props = {
   timeline: Timeline
@@ -112,6 +113,7 @@ export function MapView({ timeline, place, visit, shown, animals, animalsFailed,
           {tip.label}
         </div>
       )}
+      <Loading on={!load?.started} />
       <LoadStatus
         load={load}
         place={place}
@@ -136,7 +138,7 @@ function LoadStatus({
   animalsFailed: boolean
   onRetry: () => void
 }) {
-  if (!load) return null
+  if (!load?.started) return null
   const what = place === 'glacier' ? 'pictures' : 'ice maps'
   const lost = [
     load.failed && `${load.failed} ${what}`,

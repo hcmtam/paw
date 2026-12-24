@@ -729,10 +729,11 @@ input:focus-visible {
   overflow: visible;
 }
 .story-nav {
+  margin: 6px 0 0 -8px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin: 6px -8px 0;
+  gap: 2px;
+  white-space: nowrap;
   font-size: 12px;
   color: #ffffffa8;
   font-variant-numeric: tabular-nums;
@@ -869,6 +870,8 @@ input:focus-visible {
     top: 72px;
     width: 196px;
     padding: 7px 12px 4px;
+    max-height: calc(70vh - 244px); /* down to the card below */
+    overflow-y: auto;
     font-size: 12.5px;
     line-height: 1.4;
   }
@@ -914,6 +917,8 @@ input:focus-visible {
   }
   .story-nav {
     margin-top: 2px;
+    gap: 0;
+    font-size: 11.5px;
   }
   .right {
     left: 10px;
@@ -1006,4 +1011,206 @@ input:focus-visible {
 }
 .ruler.dragging {
   cursor: grabbing;
+}
+
+/* the gear and its switches; above the cards, below the list of places */
+.settings {
+  position: fixed;
+  z-index: 36;
+  right: 20px;
+  top: 12px;
+}
+.settings > button svg {
+  transition: rotate 0.5s cubic-bezier(0.45, 0, 0.55, 1);
+}
+.settings > .on svg {
+  rotate: 45deg;
+}
+.settings-box {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 16px);
+  width: 292px;
+  padding: 18px 14px 14px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #14151f, #0a0b13);
+  border: 1px solid #ffffff3d;
+  box-shadow: #000a 0 18px 44px;
+}
+.settings-box h2 {
+  margin: 0 0 14px 4px;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.settings-box button {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 14px;
+  border-radius: 99px;
+  border: 1px solid #ffffff14;
+  background: #ffffff0a;
+  color: #ffffffa8;
+  font-size: 15px;
+  font-weight: 500;
+}
+.settings-box button + button {
+  margin-top: 8px;
+}
+.settings-box button:hover {
+  background: #ffffff1a;
+}
+.settings-box i {
+  width: 44px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 99px;
+  background: #ffffff2e;
+  transition: background 0.2s;
+}
+.settings-box i:before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.2s;
+}
+.settings-box [aria-checked='true'] {
+  background: #ffffff1f;
+  color: #fff;
+}
+.settings-box [aria-checked='true'] i {
+  background: #2f9e6e;
+}
+.settings-box [aria-checked='true'] i:before {
+  translate: 18px;
+}
+/* with no ruler, the cards use its space */
+.no-ruler .card,
+.no-ruler .right {
+  bottom: 24px;
+}
+@media (max-width: 720px) {
+  .settings {
+    right: 8px;
+  }
+  .centerbar {
+    right: 48px;
+  }
+  .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 350px) {
+  .bare {
+    width: 31px;
+  }
+  .centerbar {
+    right: 39px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings svg,
+  .settings-box i,
+  .settings-box i:before {
+    transition: none;
+  }
+}
+
+/* the loading page: paw prints walk anticlockwise in a circle over the blurred app, like Fin's orca */
+.loading {
+  --lap: 2.8s;
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #04070c66;
+  backdrop-filter: blur(10px) saturate(0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.loading.on {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0.15s; /* a place that loads at once does not flash */
+}
+.paws {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+.paws svg {
+  position: absolute;
+  left: calc(50% - 13px);
+  top: calc(50% - 13px);
+  width: 26px;
+  height: 26px;
+  fill: #fff;
+  overflow: visible;
+}
+.paws g {
+  animation: print var(--lap) linear infinite;
+}
+@keyframes print {
+  0% {
+    opacity: 0.14;
+    transform: scale(0.8);
+  }
+  5% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  12% {
+    transform: scale(1);
+  }
+  88%,
+  100% {
+    opacity: 0.14;
+    transform: scale(1);
+  }
+}
+.loading p {
+  margin: 14px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-shadow: 0 1px 6px #000c;
+}
+.loading i {
+  font-style: normal;
+  animation: dot 1.2s infinite;
+}
+.loading i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loading i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading,
+  .paws g,
+  .loading i {
+    animation: none;
+    transition: none;
+  }
 }

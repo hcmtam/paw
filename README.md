@@ -45,8 +45,16 @@
     <td width="70%"><img src="docs/readme/story-card.png" alt="A polar bear's story: I need to swim across about 380 km of ocean to reach the ice" width="300"></td>
   </tr>
   <tr>
+    <td width="30%">Press the book to open a species' own page. Scroll to play the story, scroll back to undo it, and turn the gear to change species.</td>
+    <td width="70%"><img src="docs/readme/story-page.jpg" alt="The polar bear's page: one of us swam for nine days, with the path of the swim drawn across the sea" width="100%"></td>
+  </tr>
+  <tr>
     <td width="30%">Switch species on and off. At least one stays on.</td>
     <td width="70%"><img src="docs/readme/species.png" alt="Filter by species: Ursus maritimus, Pusa hispida and Erignathus barbatus, each with its number of records" width="300"></td>
+  </tr>
+  <tr>
+    <td width="30%">Hide the story card, the explanation card or the year ruler to see more of the map.</td>
+    <td width="70%"><img src="docs/readme/settings.png" alt="Settings: switches for the story card, the explanation card and the year ruler" width="300"></td>
   </tr>
   <tr>
     <td width="30%">Fly between four sea ice maps and a glacier.</td>
@@ -75,7 +83,7 @@ Coastlines: © OpenStreetMap contributors.
 |---|---|---|
 | App | Next.js 15 (static export), React 19, TypeScript | The live site is plain files. There is no server or database. |
 | Map | Canvas 2D, in a polar projection (EPSG:3413) | Web maps stretch the Arctic badly. This view has the pole in it, and matches the ice data. |
-| Animation | [GSAP](https://gsap.com/) 3 | Play, the ruler and the flights between places. |
+| Animation | [GSAP](https://gsap.com/) 3 | Play, the ruler, the flights between places and the scroll stories (ScrollTrigger). |
 | Charts | HTML bars and one hand-written SVG line | No chart library. |
 | Data | Bun scripts, checked by [Zod](https://zod.dev/) schemas | A script stops if the data has the wrong shape, instead of writing it. |
 | Tests | Vitest, Testing Library, Playwright, axe | See [Tests](#tests). |
@@ -159,6 +167,7 @@ It runs `bun run check`: format, lint and types.
 
 - **Keyboard.** The year ruler is a `role="slider"`: arrow keys step a year, Page Up and Page Down ten, Home and End go to the ends. Pickers and dialogs are real buttons and dialogs, and close on Escape.
 - **Reduced motion.** `prefers-reduced-motion` turns off the flights, fades and gliding. Play only runs when the reader presses it.
+- **Stories.** Every word is in the page as text, and can be read without JavaScript. Arrow keys and buttons move one step.
 - **Screen readers.** The map is one picture, labelled with its place and year. The bear dots are not read out one by one. The cards hold the numbers.
 - **Checked by.** axe finds no problems in the browser tests. Lighthouse Accessibility is 100.
 
@@ -171,7 +180,7 @@ Lighthouse 12 on the production build, served locally. "Mobile" is Lighthouse's 
 | Desktop | 100 | 100 | 100 | 100 | 0.5 s | 20 ms | 0 |
 | Mobile | 95 | 100 | 100 | 100 | 2.5 s | 190 ms | 0 |
 
-First-load JavaScript is 160 kB. The static site is 20 MB, most of it glacier and ice pictures. A visitor loads only the places they open.
+First-load JavaScript is 168 kB for the map and 172 kB for a story. The static site is 22 MB, most of it glacier and ice pictures. A visitor loads only the places they open.
 
 Dragging the map used to take about 50 ms a frame. It now takes about 10 ms, because the backgrounds stay on the graphics card and are drawn at a lower quality while the map moves.
 

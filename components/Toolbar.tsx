@@ -1,26 +1,29 @@
 'use client'
+import Link from 'next/link'
 import { icon } from '@/lib/data'
 import type { Timeline } from '@/lib/timeline'
-import { InfoIcon, PlayIcon } from './icons'
+import { BookIcon, InfoIcon, PlayIcon } from './icons'
 import { usePlaying } from './useTimeline'
 
 type Props = {
   timeline: Timeline
   placeName: string
   placesOpen: boolean
+  /** the page the story button opens */
+  story: string
   onPlaces: () => void
   onInfo: () => void
   placeButton: React.Ref<HTMLButtonElement>
 }
 
-export function Toolbar({ timeline, placeName, placesOpen, onPlaces, onInfo, placeButton }: Props) {
+export function Toolbar({ timeline, placeName, placesOpen, story, onPlaces, onInfo, placeButton }: Props) {
   const playing = usePlaying(timeline)
   return (
     <header className="top">
       <div className="brand">
         {/* eslint-disable-next-line @next/next/no-img-element -- a static export has no image server */}
         <img src={icon} alt="" width={34} height={34} />
-        Paw
+        <span>Paw</span>
       </div>
       <div className="centerbar">
         <button
@@ -44,6 +47,9 @@ export function Toolbar({ timeline, placeName, placesOpen, onPlaces, onInfo, pla
           <i />
           {placeName}
         </button>
+        <Link className="bare" href={story} prefetch={false} title="Read the stories" aria-label="Read the stories">
+          <BookIcon />
+        </Link>
         <button className="bare" title="About the data" aria-label="About the data" aria-haspopup="dialog" onClick={onInfo}>
           <InfoIcon />
         </button>

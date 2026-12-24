@@ -30,6 +30,40 @@ export const InfoIcon = () => (
     <circle cx="12" cy="6.9" r="1.9" fill="#2b2622" />
   </svg>
 )
+/** The gear from Fin's first header. */
+export const SettingsIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <g fill="#fff">
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((turn) => (
+        <rect key={turn} x="9.9" y="0.9" width="4.2" height="5.4" rx="1.3" transform={`rotate(${turn} 12 12)`} />
+      ))}
+      <circle cx="12" cy="12" r="7.6" />
+    </g>
+    <circle cx="12" cy="12" r="2.9" fill="#2b2622" />
+  </svg>
+)
+/** An open book: the stories. */
+export const BookIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      d="M12 5.6C9.6 3.9 6.3 3.3 3.2 3.7 2.5 3.8 2 4.4 2 5v12.6c0 .8.7 1.4 1.5 1.3 2.9-.3 5.8.3 7.7 1.7.5.3 1.1.3 1.6 0 1.9-1.4 4.8-2 7.7-1.7.8.1 1.5-.5 1.5-1.3V5c0-.6-.5-1.2-1.2-1.3-3.1-.4-6.4.2-8.8 1.9z"
+      fill="#fff"
+    />
+    <path d="M12 7.2v10.6" stroke="#2b2622" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>
+)
+/** A globe in nine parts, in the same solid white: back to the map. */
+export const GlobeIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" fill="#fff" />
+    <path
+      d="M12 2c-5.5 5-5.5 15 0 20M12 2c5.5 5 5.5 15 0 20M2.5 7.5c5 2.4 14 2.4 19 0M2.5 16.5c5-2.4 14-2.4 19 0"
+      fill="none"
+      stroke="#2b2622"
+      strokeWidth="1.4"
+    />
+  </svg>
+)
 export const PawIcon = () => (
   <svg viewBox="0 0 40 40" aria-hidden="true">
     <circle cx="20" cy="20" r="19" fill="#fff" />

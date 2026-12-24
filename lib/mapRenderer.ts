@@ -16,7 +16,13 @@ const CORAL = '#ff8f73'
 
 export type Spot = { x: number; y: number; label: string }
 /** How the pictures of the place on screen, and the satellite background under them, are coming along. */
-export type LoadState = { done: number; total: number; failed: number; ground: 'loading' | 'ready' | 'failed' }
+export type LoadState = {
+  done: number
+  total: number
+  failed: number
+  ground: 'loading' | 'ready' | 'failed'
+  /** there is a map to see */ started: boolean
+}
 
 const PAW: [x: number, y: number, rx: number, ry: number][] = [
   [0, 4, 6, 4.8],
@@ -34,6 +40,7 @@ export class MapRenderer {
   private cam!: Camera
   private flight: gsap.core.Tween | null = null
   private moving = false
+  private started = false
   private frame = 0
   private width = 0
   private height = 0
@@ -156,6 +163,7 @@ export class MapRenderer {
     return nearestFirst(STEPS, this.timeline.year).map((y) => icePath(place, y))
   }
   private enter() {
+    this.started = false
     void this.grounds.want('arctic')
     void this.grounds.want(this.place)
     this.lookAhead()
@@ -163,11 +171,15 @@ export class MapRenderer {
   }
   private loaded() {
     const all = this.paths()
+    const ground = this.groundState()
+    // once a place is on screen it stays, even at a year that is not here yet
+    this.started ||= ground !== 'loading' && (this.shelf.ready.has(all[0]) || this.shelf.failed.has(all[0]))
     this.onLoad({
       total: all.length,
       done: all.filter((p) => this.shelf.ready.has(p)).length,
       failed: all.filter((p) => this.shelf.failed.has(p)).length,
-      ground: this.groundState(),
+      ground,
+      started: this.started,
     })
     this.invalidate()
   }

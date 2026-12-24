@@ -4,6 +4,7 @@ import { asset, type Animals } from '@/lib/data'
 import { GLACIER_FIRST, GLACIER_LAST, GLACIER_YEARS } from '@/lib/glacier'
 import { LAST, PLACES, REGIONS, START, type PlaceId } from '@/lib/places'
 import { SPECIES, type Shown, type Species } from '@/lib/species'
+import { storyPath } from '@/lib/stories'
 import { Timeline } from '@/lib/timeline'
 import { InfoDialog } from './InfoDialog'
 import { Legend } from './Legend'
@@ -11,9 +12,11 @@ import { MapView } from './MapView'
 import { PlaceCard } from './PlaceCard'
 import { PlaceSheet } from './PlaceSheet'
 import { Ruler } from './Ruler'
+import { Settings } from './Settings'
 import { SpeciesPicker } from './SpeciesPicker'
 import { TaleCard } from './TaleCard'
 import { Toolbar } from './Toolbar'
+import { useShow } from './useShow'
 import { useYear } from './useTimeline'
 
 const rangeOf = (place: PlaceId) =>
@@ -26,6 +29,7 @@ export function Paw() {
   const [shown, setShown] = useState<Shown>({ bear: true, seal: true, bearded: true })
   const [who, setWho] = useState<Species>('bear')
   const [tales, setTales] = useState(FIRST_TALES)
+  const [show, flip] = useShow()
   const [open, setOpen] = useState<'places' | 'info' | null>(null)
   const placeButton = useRef<HTMLButtonElement>(null)
   const { animals, failed, retry } = useAnimals()
@@ -66,7 +70,7 @@ export function Paw() {
   }
 
   return (
-    <main>
+    <main className={show.ruler ? undefined : 'no-ruler'}>
       <MapView
         timeline={timeline}
         place={place}
@@ -84,13 +88,15 @@ export function Paw() {
         placeName={PLACES[place].name}
         placesOpen={open === 'places'}
         placeButton={placeButton}
+        story={storyPath(who)}
         onPlaces={() => (open === 'places' ? closePlaces() : openPanel('places'))}
         onInfo={() => openPanel('info')}
       />
+      <Settings show={show} onFlip={flip} />
       {place !== 'glacier' && <SpeciesPicker shown={shown} records={records} onChange={changeSpecies} />}
-      <PlaceCard key={place} place={place} year={year} />
+      {show.card && <PlaceCard key={place} place={place} year={year} />}
       <div className="right">
-        {place !== 'glacier' && (
+        {place !== 'glacier' && show.story && (
           <TaleCard
             scene={{ place, year, records: records && records[who] }}
             shown={shown}
@@ -102,11 +108,13 @@ export function Paw() {
         )}
         <Legend place={place} shown={shown} />
       </div>
-      <Ruler
-        timeline={timeline}
-        {...range}
-        describe={(y) => (place === 'glacier' ? String(y) : `${y}, ten years from ${y - 9}`)}
-      />
+      {show.ruler && (
+        <Ruler
+          timeline={timeline}
+          {...range}
+          describe={(y) => (place === 'glacier' ? String(y) : `${y}, ten years from ${y - 9}`)}
+        />
+      )}
       <PlaceSheet open={open === 'places'} place={place} onChoose={choose} onClose={closePlaces} />
       <InfoDialog open={open === 'info'} onClose={() => setOpen(null)} />
     </main>
